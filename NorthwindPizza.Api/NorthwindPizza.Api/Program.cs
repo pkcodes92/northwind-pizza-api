@@ -23,6 +23,8 @@ builder.Services.AddDbContext<NorthwindPizzaContext>(options =>
     options.UseSqlite(connectionString);
 });
 
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
 builder.Services.AddScoped<IOrderService, OrderService>();
 
 builder.Services.AddScoped<IAppSettingRepository, AppSettingRepository>();
