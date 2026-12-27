@@ -44,6 +44,7 @@ public class OrderStatusController(IOrderStatusRepository orderStatusRepo, ILogg
             {
                 StatusCode = StatusCodes.Status404NotFound,
                 Message = "The order statuses cannot be found!",
+                TraceId = this.HttpContext.TraceIdentifier,
             });
         }
 
@@ -74,6 +75,7 @@ public class OrderStatusController(IOrderStatusRepository orderStatusRepo, ILogg
             {
                 StatusCode = StatusCodes.Status404NotFound,
                 Message = "The order status cannot be found!",
+                TraceId = this.HttpContext.TraceIdentifier,
             });
         }
 

@@ -14,32 +14,32 @@ namespace NorthwindPizza.Api.ExceptionHandling
         {
             var (statusCode, message) = exception switch
             {
-                NotFoundException => (StatusCodes.Status404NotFound, exception.Message),
-                BadRequestException => (StatusCodes.Status400BadRequest, exception.Message),
-                ConflictException => (StatusCodes.Status409Conflict, exception.Message),
-                UnprocessableException => (StatusCodes.Status422UnprocessableEntity, exception.Message),
+                ApiException apiException => (apiException.StatusCode, apiException.Message),
                 _ => (StatusCodes.Status500InternalServerError, "An unexpected error occurred."),
             };
+
+            var traceId = httpContext.TraceIdentifier;
 
             if (statusCode >= 500)
             {
                 this.logger.LogError(
                     exception,
                     "An unexpected error occurred. TraceId: {TraceId}",
-                    httpContext.TraceIdentifier);
+                    traceId);
             }
             else
             {
                 this.logger.LogWarning(
-                    "Request failed with the status: {StatusCode}: {Message}",
+                    "Request failed with status {StatusCode}. TraceId: {TraceId}",
                     statusCode,
-                    message);
+                    traceId);
             }
 
             var response = new ErrorResponse
             {
                 StatusCode = statusCode,
                 Message = message,
+                TraceId = traceId,
             };
 
             httpContext.Response.StatusCode = statusCode;

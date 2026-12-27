@@ -66,6 +66,7 @@ public class PizzaController(ILogger<PizzaController> logger, IPizzaRepository p
             {
                 StatusCode = StatusCodes.Status404NotFound,
                 Message = "The pizza cannot be found!",
+                TraceId = this.HttpContext.TraceIdentifier,
             });
         }
 

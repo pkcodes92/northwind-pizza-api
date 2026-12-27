@@ -155,6 +155,7 @@ public class OrderController(
         {
             StatusCode = StatusCodes.Status404NotFound,
             Message = "The order cannot be found!",
+            TraceId = this.HttpContext.TraceIdentifier,
         });
     }
 
@@ -202,6 +203,7 @@ public class OrderController(
                 {
                     StatusCode = StatusCodes.Status422UnprocessableEntity,
                     Message = "The order cannot be updated!",
+                    TraceId = this.HttpContext.TraceIdentifier,
                 });
             }
 
@@ -209,6 +211,7 @@ public class OrderController(
             {
                 StatusCode = StatusCodes.Status404NotFound,
                 Message = "The order status cannot be found!",
+                TraceId = this.HttpContext.TraceIdentifier,
             });
         }
 
@@ -216,6 +219,7 @@ public class OrderController(
         {
             StatusCode = StatusCodes.Status404NotFound,
             Message = "The order cannot be found!",
+            TraceId = this.HttpContext.TraceIdentifier,
         });
     }
 }

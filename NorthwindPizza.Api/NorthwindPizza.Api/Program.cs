@@ -2,8 +2,6 @@
 // ©️ 2026. All Rights Reserved.
 // </copyright>
 
-using System.Text.Json;
-using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
 using NorthwindPizza.Api.DAL.Context;
@@ -89,6 +87,8 @@ builder.Services.AddOpenApi(opts =>
 
 var app = builder.Build();
 
+app.UseExceptionHandler();
+
 app.MapOpenApi();
 app.MapScalarApiReference(options =>
 {
@@ -103,35 +103,6 @@ app.MapScalarApiReference(options =>
 app.UseHttpsRedirection();
 
 app.UseCors("AllowAngularClient");
-
-app.UseExceptionHandler(errorApp =>
-{
-    errorApp.Run(async context =>
-    {
-        var exceptionHandler = context.Features.Get<IExceptionHandlerFeature>();
-
-        var logger = context.RequestServices.GetRequiredService<ILogger<Program>>();
-
-        if (exceptionHandler is not null)
-        {
-            logger.LogError(
-                exceptionHandler.Error,
-                "An unexpected error occurred while processing the request.");
-
-            context.Response.StatusCode = StatusCodes.Status500InternalServerError;
-
-            context.Response.ContentType = "application/json";
-
-            var response = new ErrorResponse
-            {
-                StatusCode = StatusCodes.Status500InternalServerError,
-                Message = "An unexpected error occurred.",
-            };
-
-            await context.Response.WriteAsync(JsonSerializer.Serialize(response));
-        }
-    });
-});
 
 app.UseAuthorization();
 

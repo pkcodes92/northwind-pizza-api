@@ -46,6 +46,7 @@ public class CustomerController(ILogger<CustomerController> logger, ICustomerRep
             {
                 StatusCode = StatusCodes.Status400BadRequest,
                 Message = "First name, last name, and email are required.",
+                TraceId = this.HttpContext.TraceIdentifier,
             });
         }
 
@@ -61,6 +62,7 @@ public class CustomerController(ILogger<CustomerController> logger, ICustomerRep
             {
                 StatusCode = StatusCodes.Status400BadRequest,
                 Message = "First name, last name, and email cannot be empty.",
+                TraceId = this.HttpContext.TraceIdentifier,
             });
         }
 
@@ -102,6 +104,7 @@ public class CustomerController(ILogger<CustomerController> logger, ICustomerRep
             {
                 StatusCode = StatusCodes.Status404NotFound,
                 Message = "The customer could not be found!",
+                TraceId = this.HttpContext.TraceIdentifier,
             });
         }
 
@@ -139,6 +142,7 @@ public class CustomerController(ILogger<CustomerController> logger, ICustomerRep
         {
             StatusCode = StatusCodes.Status404NotFound,
             Message = "The customers could not be found!",
+            TraceId = this.HttpContext.TraceIdentifier,
         });
     }
 }
