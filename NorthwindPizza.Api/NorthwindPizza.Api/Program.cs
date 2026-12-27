@@ -10,6 +10,7 @@ using NorthwindPizza.Api.DAL.Context;
 using NorthwindPizza.Api.DAL.Repository;
 using NorthwindPizza.Api.DAL.Repository.Interfaces;
 using NorthwindPizza.Api.DTO.Response;
+using NorthwindPizza.Api.ExceptionHandling;
 using NorthwindPizza.Api.Services;
 using NorthwindPizza.Api.Services.Interfaces;
 using Scalar.AspNetCore;
