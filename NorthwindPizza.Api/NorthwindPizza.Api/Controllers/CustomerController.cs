@@ -9,6 +9,7 @@ using NorthwindPizza.Api.DAL.Models;
 using NorthwindPizza.Api.DAL.Repository.Interfaces;
 using NorthwindPizza.Api.DTO.Request;
 using NorthwindPizza.Api.DTO.Response;
+using NorthwindPizza.Api.ExceptionHandling;
 
 /// <summary>
 /// This class contains endpoints for the Customer entity.
@@ -42,11 +43,7 @@ public class CustomerController(ILogger<CustomerController> logger, ICustomerRep
             string.IsNullOrWhiteSpace(request.LastName) ||
             string.IsNullOrWhiteSpace(request.Email))
         {
-            return this.StatusCode(StatusCodes.Status400BadRequest, new ErrorResponse
-            {
-                StatusCode = StatusCodes.Status400BadRequest,
-                Message = "First name, last name, and email are required.",
-            });
+            throw new BadRequestException("First name, last name, and email are required.");
         }
 
         var normalizedFirstName = request.FirstName.Trim();
@@ -57,11 +54,7 @@ public class CustomerController(ILogger<CustomerController> logger, ICustomerRep
             string.IsNullOrWhiteSpace(normalizedLastName) ||
             string.IsNullOrWhiteSpace(normalizedEmail))
         {
-            return this.StatusCode(StatusCodes.Status400BadRequest, new ErrorResponse
-            {
-                StatusCode = StatusCodes.Status400BadRequest,
-                Message = "First name, last name, and email cannot be empty.",
-            });
+            throw new BadRequestException("First name, last name, and email cannot be empty.");
         }
 
         var customer = new Customer
@@ -98,11 +91,7 @@ public class CustomerController(ILogger<CustomerController> logger, ICustomerRep
 
         if (customer is null)
         {
-            return this.StatusCode(StatusCodes.Status404NotFound, new ErrorResponse
-            {
-                StatusCode = StatusCodes.Status404NotFound,
-                Message = "The customer could not be found!",
-            });
+            throw new NotFoundException("The customer could not be found!");
         }
 
         return this.StatusCode(StatusCodes.Status200OK, new GetCustomerResponse
@@ -135,10 +124,6 @@ public class CustomerController(ILogger<CustomerController> logger, ICustomerRep
             });
         }
 
-        return this.StatusCode(StatusCodes.Status404NotFound, new ErrorResponse
-        {
-            StatusCode = StatusCodes.Status404NotFound,
-            Message = "The customers could not be found!",
-        });
+        throw new NotFoundException("The customers could not be found!");
     }
 }

@@ -26,3 +26,6 @@ dotnet_diagnostic.SA1402.severity = none
 
 # SA1204: Static members must appear before non-static members
 dotnet_diagnostic.SA1204.severity = none
+
+# SA1200: Using directives must be placed within a namespace declaration
+dotnet_diagnostic.SA1200.severity = none

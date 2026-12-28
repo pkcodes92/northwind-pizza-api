@@ -4,10 +4,12 @@
 
 namespace NorthwindPizza.Api.Controllers;
 
+using System.Data;
 using Microsoft.AspNetCore.Mvc;
 using NorthwindPizza.Api.DAL.Models;
 using NorthwindPizza.Api.DAL.Repository.Interfaces;
 using NorthwindPizza.Api.DTO.Response;
+using NorthwindPizza.Api.ExceptionHandling;
 
 /// <summary>
 /// This controller will contain endpoints for the Pizza entity.
@@ -35,7 +37,8 @@ public class PizzaController(ILogger<PizzaController> logger, IPizzaRepository p
     {
         this.logger.LogInformation("Getting all of the pizzas in the database");
 
-        var dbPizzas = await this.pizzaRepo.GetAllPizzasAsync();
+        var dbPizzas = await this.pizzaRepo.GetAllPizzasAsync() ??
+            throw new NotFoundException("The pizzas could not be found!");
 
         var pizzas = dbPizzas.Select(x => x.ToDto()).ToList();
 
@@ -62,11 +65,7 @@ public class PizzaController(ILogger<PizzaController> logger, IPizzaRepository p
 
         if (dbPizza is null)
         {
-            return this.StatusCode(StatusCodes.Status404NotFound, new ErrorResponse
-            {
-                StatusCode = StatusCodes.Status404NotFound,
-                Message = "The pizza cannot be found!",
-            });
+            throw new NotFoundException("The pizza cannot be found!");
         }
 
         return this.StatusCode(StatusCodes.Status200OK, new GetPizzaResponse

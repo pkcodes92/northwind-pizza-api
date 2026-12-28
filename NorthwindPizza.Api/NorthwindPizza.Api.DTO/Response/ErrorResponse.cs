@@ -22,4 +22,10 @@ public class ErrorResponse
     /// </summary>
     [JsonProperty("message")]
     public string Message { get; set; } = string.Empty;
+
+    /// <summary>
+    /// The identifier for the request that produced the error.
+    /// </summary>
+    [JsonProperty("traceId")]
+    public string TraceId { get; set; } = string.Empty;
 }
