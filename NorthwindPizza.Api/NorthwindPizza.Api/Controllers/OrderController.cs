@@ -9,6 +9,7 @@ using NorthwindPizza.Api.DAL.Models;
 using NorthwindPizza.Api.DAL.Repository.Interfaces;
 using NorthwindPizza.Api.DTO.Request;
 using NorthwindPizza.Api.DTO.Response;
+using NorthwindPizza.Api.ExceptionHandling;
 using NorthwindPizza.Api.Services.Interfaces;
 
 /// <summary>
@@ -126,11 +127,14 @@ public class OrderController(
 
         if (dbOrder is not null)
         {
-            var dbOrderItems = await this.orderItemRepo.GetOrderItemsAsync(dbOrder.OrderId);
+            var dbOrderItems = await this.orderItemRepo.GetOrderItemsAsync(dbOrder.OrderId) ??
+                throw new NotFoundException("The order items could not be found!");
 
-            var dbOrderStatus = await this.orderStatusRepo.GetOrderStatusAsync(dbOrder.OrderStatusId);
+            var dbOrderStatus = await this.orderStatusRepo.GetOrderStatusAsync(dbOrder.OrderStatusId) ??
+                throw new NotFoundException("The order status could not be found!");
 
-            var dbCustomer = await this.customerRepo.GetCustomerAsync(dbOrder.CustomerId);
+            var dbCustomer = await this.customerRepo.GetCustomerAsync(dbOrder.CustomerId) ??
+                throw new NotFoundException("The customer information could not be found!");
 
             var orderItems = new List<DTO.Models.OrderItem>();
 
@@ -141,7 +145,7 @@ public class OrderController(
                 orderItems.Add(item.ToDto(dbPizza));
             }
 
-            var order = dbOrder.ToDto(dbOrderStatus, dbCustomer!);
+            var order = dbOrder.ToDto(dbOrderStatus, dbCustomer);
 
             order.Items = orderItems;
 
@@ -151,12 +155,7 @@ public class OrderController(
             });
         }
 
-        return this.StatusCode(StatusCodes.Status404NotFound, new ErrorResponse
-        {
-            StatusCode = StatusCodes.Status404NotFound,
-            Message = "The order cannot be found!",
-            TraceId = this.HttpContext.TraceIdentifier,
-        });
+        throw new NotFoundException("The order could not be found!");
     }
 
     /// <summary>
@@ -199,27 +198,12 @@ public class OrderController(
                     });
                 }
 
-                return this.StatusCode(StatusCodes.Status422UnprocessableEntity, new ErrorResponse
-                {
-                    StatusCode = StatusCodes.Status422UnprocessableEntity,
-                    Message = "The order cannot be updated!",
-                    TraceId = this.HttpContext.TraceIdentifier,
-                });
+                throw new UnprocessableException("The order could not be updated!");
             }
 
-            return this.StatusCode(StatusCodes.Status404NotFound, new ErrorResponse
-            {
-                StatusCode = StatusCodes.Status404NotFound,
-                Message = "The order status cannot be found!",
-                TraceId = this.HttpContext.TraceIdentifier,
-            });
+            throw new NotFoundException("The order status cannot be found!");
         }
 
-        return this.StatusCode(StatusCodes.Status404NotFound, new ErrorResponse
-        {
-            StatusCode = StatusCodes.Status404NotFound,
-            Message = "The order cannot be found!",
-            TraceId = this.HttpContext.TraceIdentifier,
-        });
+        throw new NotFoundException("The order cannot be found!");
     }
 }

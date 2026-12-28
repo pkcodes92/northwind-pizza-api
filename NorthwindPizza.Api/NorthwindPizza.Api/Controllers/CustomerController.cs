@@ -124,11 +124,6 @@ public class CustomerController(ILogger<CustomerController> logger, ICustomerRep
             });
         }
 
-        return this.StatusCode(StatusCodes.Status404NotFound, new ErrorResponse
-        {
-            StatusCode = StatusCodes.Status404NotFound,
-            Message = "The customers could not be found!",
-            TraceId = this.HttpContext.TraceIdentifier,
-        });
+        throw new NotFoundException("The customers could not be found!");
     }
 }

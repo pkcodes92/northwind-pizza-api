@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 using NorthwindPizza.Api.DAL.Models;
 using NorthwindPizza.Api.DAL.Repository.Interfaces;
 using NorthwindPizza.Api.DTO.Response;
+using NorthwindPizza.Api.ExceptionHandling;
 
 /// <summary>
 /// This controller contains endpoints for the Order Status.
@@ -40,12 +41,7 @@ public class OrderStatusController(IOrderStatusRepository orderStatusRepo, ILogg
 
         if (dbOrderStatuses is null)
         {
-            return this.StatusCode(StatusCodes.Status404NotFound, new ErrorResponse
-            {
-                StatusCode = StatusCodes.Status404NotFound,
-                Message = "The order statuses cannot be found!",
-                TraceId = this.HttpContext.TraceIdentifier,
-            });
+            throw new NotFoundException("The order statuses cannot be found!");
         }
 
         return this.StatusCode(StatusCodes.Status200OK, new GetOrderStatusesResponse
@@ -71,12 +67,7 @@ public class OrderStatusController(IOrderStatusRepository orderStatusRepo, ILogg
 
         if (dbOrderStatus is null)
         {
-            return this.StatusCode(StatusCodes.Status404NotFound, new ErrorResponse
-            {
-                StatusCode = StatusCodes.Status404NotFound,
-                Message = "The order status cannot be found!",
-                TraceId = this.HttpContext.TraceIdentifier,
-            });
+            throw new NotFoundException("The order status cannot be found!");
         }
 
         return this.StatusCode(StatusCodes.Status200OK, new GetOrderStatusResponse
